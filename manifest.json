@@ -1,0 +1,21 @@
+{
+  "version": "pilot-example",
+  "production_seconds": 2.5,
+  "response_seconds": 4.0,
+  "perception_repeats": 3,
+  "production": [
+    {"id": "p01", "word": "bus", "target": "s"},
+    {"id": "p02", "word": "ice", "target": "s"},
+    {"id": "p03", "word": "leaf", "target": "f"}
+  ],
+  "perception": [
+    {"id": "c01", "step": 1, "wav": "audio/step01.wav"},
+    {"id": "c02", "step": 2, "wav": "audio/step02.wav"},
+    {"id": "c03", "step": 3, "wav": "audio/step03.wav"}
+  ],
+  "exposure": [
+    {"id": "e01", "word": "bus", "kind": "critical", "control_wav": "control-audio/bus.wav", "experimental_wav": "experiment-audio/bus.wav"},
+    {"id": "e02", "word": "chair", "kind": "filler", "wav": "audio/filler_chair.wav"},
+    {"id": "e03", "word": "teg", "kind": "nonword", "wav": "audio/nonword_teg.wav"}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": "audio-v2",
+  "production_seconds": 2.5,
+  "response_seconds": 4.0,
+  "perception_repeats": 3,
+  "production": [
+    {
+      "id": "production_f_leaf",
+      "word": "leaf",
+      "target": "f"
+    },
+    {
+      "id": "production_s_bus",
+      "word": "bus",
+      "target": "s"
+    },
+    {
+      "id": "production_s_ice",
+      "word": "ice",
+      "target": "s"
+    }
+  ],
+  "perception": [
+    {
+      "id": "step01",
+      "step": 1,
+      "wav": "audio/step01.wav"
+    },
+    {
+      "id": "step02",
+      "step": 2,
+      "wav": "audio/step02.wav"
+    },
+    {
+      "id": "step03",
+      "step": 3,
+      "wav": "audio/step03.wav"
+    }
+  ],
+  "exposure": [
+    {
+      "id": "filler_chair",
+      "word": "chair",
+      "kind": "filler",
+      "wav": "audio/filler_chair.wav"
+    },
+    {
+      "id": "nonword_teg",
+      "word": "teg",
+      "kind": "nonword",
+      "wav": "audio/nonword_teg.wav"
+    },
+    {
+      "id": "critical_bus",
+      "word": "bus",
+      "kind": "critical",
+      "control_wav": "control-audio/bus.wav",
+      "experimental_wav": "experiment-audio/bus.wav"
+    }
+  ]
+}
