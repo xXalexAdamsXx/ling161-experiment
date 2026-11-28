@@ -1,5 +1,30 @@
 # LING 161 speech experiment
 
+## Experiment flow
+
+```mermaid
+flowchart TD
+    setup["Setup<br/>Enter subject ID, check microphone and headphones,<br/>and select the participant's assigned condition"]
+    preProduction["Pre-exposure production · 12 trials<br/>Hold Space, say the displayed word, and release to save"]
+    prePerception["Pre-exposure perception · 33 trials<br/>11 continuum clips × 3 repeats<br/>Press F or S to classify the final sound"]
+    condition{"Assigned exposure condition"}
+    control["Control<br/>8 clear final /s/ words + 8 clear final /f/ words"]
+    sBiased["S-biased<br/>8 step-21 blends in /s/ words + 8 clear final /f/ words"]
+    fBiased["F-biased<br/>8 clear final /s/ words + 8 step-21 blends in /f/ words"]
+    exposure["Lexical decision · 64 trials<br/>16 targets + 16 shared fillers + 32 shared nonwords<br/>Press W for word or N for nonword"]
+    postProduction["Post-exposure production · 12 trials<br/>Record the same words again"]
+    postPerception["Post-exposure perception · 33 trials<br/>Classify the same continuum clips again"]
+    results["Session outputs<br/>Trial CSV, production WAVs, and session metadata"]
+    analysis["After data collection<br/>Compare pre-to-post changes in F/S judgments<br/>and final-fricative production across conditions"]
+
+    setup --> preProduction --> prePerception --> condition
+    condition --> control --> exposure
+    condition --> sBiased --> exposure
+    condition --> fBiased --> exposure
+    exposure --> postProduction --> postPerception --> results
+    results -.-> analysis
+```
+
 ## Set up once
 
 1. Open Terminal in this folder. Use Python 3 with Tkinter. Run `python3 -m tkinter` to check that a window opens, then close it.
