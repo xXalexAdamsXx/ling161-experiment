@@ -17,6 +17,9 @@ from tempfile import NamedTemporaryFile
 PROJECT_DIR = Path(__file__).resolve().parent
 SUBJECT_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}")
 
+RECORDING_TAIL_MS = 500
+ENTER_KEYS = ("return", "kp_enter")
+
 THREE_GROUP_VERSION = "audio-v3"
 CONDITIONS = (("Control", "control"), ("S-biased", "s-biased"), ("F-biased", "f-biased"))
 
@@ -272,6 +275,15 @@ class Experiment:
         self.progress_label = tk.Label(root, font=("Helvetica", 16))
         self.label = tk.Label(root, font=("Helvetica", 26), wraplength=820, justify="center")
         self.label.pack(expand=True, fill="both", padx=30, pady=30)
+        self.tk = tk
+        self.key_footer = tk.Frame(root)
+        self.key_icons = {}
+        for key, filename, scale in (
+            ("f", "F-key.png", 4), ("s", "S-key.png", 10),
+            ("space", "Space-Bar-Key.png", 4), ("enter", "Enter-Key.png", 3),
+        ):
+            image = tk.PhotoImage(master=root, file=str(PROJECT_DIR / "assets" / filename))
+            self.key_icons[key] = image.subsample(scale)
         self.pending = self.session = self.row = None
         self.keys = {}
         self.space_held = False
@@ -291,7 +303,6 @@ class Experiment:
         self.subject_entry = tk.Entry(self.setup_panel, width=28)
         self.subject_entry.pack(pady=5)
         self.subject_entry.insert(0, participant or "")
-        self.subject_entry.bind("<Return>", self.submit_setup)
         self.condition = tk.StringVar(master=root)
         conditions = tk.Frame(self.setup_panel)
         conditions.pack(pady=5)
@@ -305,7 +316,7 @@ class Experiment:
     def submit_setup(self, event=None):
         participant = self.subject_entry.get().strip()
         if not SUBJECT_ID.fullmatch(participant):
-            self.setup_again("Enter a study ID such as P001 (up to 40 letters, digits, hyphens, or underscores).")
+            self.setup_again("Use a study ID such as P001 (up to 40 letters, digits, hyphens, or underscores).")
             return
         arm = self.condition.get()
         if not arm:
@@ -317,9 +328,26 @@ class Experiment:
         self.keys = {}
         self.safely(lambda: self.start(arm))
 
-    def screen(self, message, keys=None):
+    def screen(self, message, keys=None, *, instructions=()):
         self.label.config(text=message)
         self.keys = keys or {}
+        for row in self.key_footer.winfo_children():
+            row.destroy()
+        if not instructions:
+            self.key_footer.pack_forget()
+            return
+        for instruction in instructions:
+            row = self.tk.Frame(self.key_footer)
+            row.pack(pady=4)
+            for part in re.split(r"\{(enter|space|f|s)\}", instruction):
+                if not part:
+                    continue
+                if part in self.key_icons:
+                    label = self.tk.Label(row, image=self.key_icons[part])
+                else:
+                    label = self.tk.Label(row, text=part, font=("Helvetica", 18))
+                label.pack(side="left", padx=3)
+        self.key_footer.pack(before=self.label, side="bottom", pady=(0, 18))
 
     def keypress(self, event):
         key = event.keysym.lower()
@@ -345,7 +373,16 @@ class Experiment:
         self.space_release = None
         self.space_held = False
         if self.recording_stream is not None:
-            self.safely(self.save_recording)
+            self.safely(self.finish_recording_hold)
+
+    def finish_recording_hold(self):
+        held_bytes = sum(map(len, self.recorded_chunks))
+        if held_bytes < 2 * 44100 * 0.2:
+            self.stop_recording()
+            self.show_production_prompt("Recording too short.")
+            return
+        self.screen(f"{self.row['word']}\n\nFinishing recording…")
+        self.later(RECORDING_TAIL_MS, self.save_recording)
 
     def recording_focus_lost(self, event):
         if event.widget != self.root:
@@ -355,7 +392,7 @@ class Experiment:
             self.space_release = None
         self.space_held = False
         if self.recording_stream is not None:
-            self.stop_recording()
+            self.stop_audio()
             self.show_production_prompt("Recording interrupted. Try again.")
 
     def stop_recording(self):
@@ -399,7 +436,9 @@ class Experiment:
     def setup_again(self, error=None):
         self.screen(
             "Operator setup\n\nConfirm eligibility and consent. "
-            "Put on headphones and check the microphone." + (f"\n\n{error}" if error else ""),
+            "Put on headphones and check the microphone."
+            + (f"\n\n{error}" if error else ""),
+            dict.fromkeys(ENTER_KEYS, self.submit_setup), instructions=("Press {enter} to start",),
         )
         self.setup_panel.pack(pady=(0, 30))
         self.subject_entry.focus_set()
@@ -431,7 +470,7 @@ class Experiment:
         self.blocks = iter(schedule)
         self.metadata = dict(participant_id=self.participant, group=arm, seed=seed,
                              stimulus_version=self.manifest["version"], materials_fingerprint=fingerprint,
-                             audio_hashes=self.audio_hashes,
+                             audio_hashes=self.audio_hashes, recording_tail_ms=RECORDING_TAIL_MS,
                              input_device=str(self.sd.query_devices(kind="input")["name"]),
                              output_device=str(self.sd.query_devices(kind="output")["name"]))
         self.session = session
@@ -463,12 +502,15 @@ class Experiment:
         self.trials = iter(rows)
         phase, task = rows[0]["phase"], rows[0]["task"]
         instructions = {
-            "production": "Hold Space until you see Recording. Say the word once, then release Space to save.",
-            "perception": "After each sound, press F if you heard F or S if you heard S.",
-            "exposure": "After each sound, press W for an English word or N for a nonword.",
+            "production": "Press and hold {space} while you say the word",
+            "perception": "{f} = F     {s} = S",
+            "exposure": "W = Word     N = Nonword",
         }
-        self.screen(f"{phase.title()} · {task.title()}\n\n{instructions[task]}\n\nPress Space to begin.",
-                    {"space": self.next_trial})
+        self.screen(
+            f"{phase.title()} · {task.title()}",
+            dict.fromkeys(ENTER_KEYS, self.next_trial),
+            instructions=(instructions[task], "Press {enter} to begin"),
+        )
 
     def next_trial(self):
         self.row = next(self.trials, None)
@@ -495,8 +537,9 @@ class Experiment:
             return
         perception = self.row["task"] == "perception"
         keys = ("f", "s") if perception else ("w", "n")
-        prompt = "F = F     S = S" if perception else "W = Word     N = Nonword"
-        self.screen(prompt, {key: lambda key=key: self.respond(key) for key in keys})
+        prompt = "{f} = F     {s} = S" if perception else "W = Word     N = Nonword"
+        self.screen("Choose your response", {key: lambda key=key: self.respond(key) for key in keys},
+                    instructions=(prompt,))
         self.response_start = time.perf_counter()
         self.later(round(self.manifest["response_seconds"] * 1000),
                    lambda: self.finish_trial("timeout"))
@@ -507,8 +550,13 @@ class Experiment:
         correct = int(key == self.row["expected"]) if "expected" in self.row else ""
         self.finish_trial("ok", response=key.upper(), correct=correct, rt_ms=rt_ms)
 
-    def show_production_prompt(self, message="Hold Space to record"):
-        self.screen(f"{self.row['word']}\n\n{message}", {"space": self.start_recording})
+    def show_production_prompt(self, message=None):
+        word = self.row["word"]
+        self.screen(
+            f"{word}\n\n{message}" if message else word,
+            {"space": self.start_recording},
+            instructions=("Press and hold {space} to record audio",),
+        )
 
     def start_recording(self):
         self.recorded_chunks = []
@@ -523,14 +571,14 @@ class Experiment:
             samplerate=44100, channels=1, dtype="int16", callback=capture
         )
         self.recording_stream.start()
-        self.screen(f"{self.row['word']}\n\nRecording… Release Space when done.")
+        self.screen(f"{self.row['word']}\n\nRecording…", instructions=("Release {space} when done",))
 
     def save_recording(self):
         self.stop_recording()
-        samples = b"".join(self.recorded_chunks)
-        if self.recording_overflow or len(samples) < 2 * 44100 * 0.2:
-            self.show_production_prompt("Recording too short or interrupted. Hold Space to retry.")
+        if self.recording_overflow:
+            self.show_production_prompt("Recording interrupted.")
             return
+        samples = b"".join(self.recorded_chunks)
         word = re.sub(r"[^\w'-]+", "_", self.row["word"]).strip("_") or "word"
         stem = f"{self.row['phase']}_{word[:80]}"
         relative = Path("recordings") / f"{stem}.wav"
@@ -541,6 +589,7 @@ class Experiment:
         with wave.open(str(self.session / relative), "wb") as wav:
             wav.setparams((1, 2, 44100, 0, "NONE", "not compressed"))
             wav.writeframes(samples)
+        self.recorded_chunks.clear()
         self.finish_trial("ok", recording=str(relative))
 
     def log_trial(self, status, **details):

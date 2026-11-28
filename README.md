@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
     setup["Setup<br/>Enter subject ID, check microphone and headphones,<br/>and select the participant's assigned condition"]
-    preProduction["Pre-exposure production · 12 trials<br/>Hold Space, say the displayed word, and release to save"]
+    preProduction["Pre-exposure production · 12 trials<br/>Hold Space, say the word, and release<br/>The app records 0.5 seconds more and advances"]
     prePerception["Pre-exposure perception · 33 trials<br/>11 continuum clips × 3 repeats<br/>Press F or S to classify the final sound"]
     condition{"Assigned exposure condition"}
     control["Control<br/>8 clear final /s/ words + 8 clear final /f/ words"]
@@ -75,9 +75,9 @@ python run_experiment.py
 
 The experiment opens fullscreen. Press **Escape** to return to windowed mode. Enter an anonymous subject ID such as `P001` in the setup window. If you enter an ID already in use, the runner adds the next available suffix, such as `P001-2` or `P001-3`. Choose **Control**, **S-biased**, or **F-biased** according to your assignment list. The runner records your selection. New sessions record a materials fingerprint so you can distinguish stimulus sets during analysis. You can use a separate output folder for pilots.
 
-In the setup window, click **Test tone** to check the headphones and **Microphone check** to record and hear a short sample. After confirming eligibility, consent, and usable audio, click **Start session**. The program uses the selected condition and presents the blocks in this order.
+In the setup window, click **Test tone** to check the headphones and **Microphone check** to record and hear a short sample. After confirming eligibility, consent, and usable audio, press **Enter** or click **Start session**. The program uses the selected condition and presents the blocks in this order.
 
-1. Hold **Space** until **Recording** appears. Read the word aloud once, then release **Space** to save and advance.
+1. Hold **Space** until **Recording** appears. Read the word aloud once, then release **Space**. The microphone stays on for another 0.5 seconds, then the app saves the recording and advances.
 2. After each sound, press **F** or **S**.
 3. After each exposure item, press **W** for word or **N** for nonword.
 4. Repeat the hold-to-record steps for the same words.
@@ -85,7 +85,7 @@ In the setup window, click **Test tone** to check the headphones and **Microphon
 
 Each condition hears the same 64 lexical-decision items. Control hears all 16 targets with clear endings. S-biased hears the eight /s/ targets with ambiguous endings. F-biased hears the eight /f/ targets with ambiguous endings. All groups hear the same 16 fillers and 32 nonwords.
 
-Press **Space** at each block's instructions. Pilot the full session first, including the final consonants in the recorded WAVs. Release Space after finishing the final consonant.
+Press **Enter** at each block's instructions. Pilot the full session first, including the final consonants in the recorded WAVs. Release Space after finishing the final consonant.
 
 ## Find the results
 
