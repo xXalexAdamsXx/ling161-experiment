@@ -1,0 +1,1412 @@
+[
+  [
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 1,
+      "item_id": "production_s_horse",
+      "word": "horse",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 2,
+      "item_id": "production_s_bonus",
+      "word": "bonus",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 3,
+      "item_id": "production_s_ice",
+      "word": "ice",
+      "target": "s",
+      "seen_in_exposure": 0
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 4,
+      "item_id": "production_s_mouse",
+      "word": "mouse",
+      "target": "s",
+      "seen_in_exposure": 0
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 5,
+      "item_id": "production_s_lotus",
+      "word": "lotus",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 6,
+      "item_id": "production_s_canvas",
+      "word": "canvas",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 7,
+      "item_id": "production_s_tennis",
+      "word": "tennis",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 8,
+      "item_id": "production_s_bogus",
+      "word": "bogus",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 9,
+      "item_id": "production_s_jealous",
+      "word": "jealous",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 10,
+      "item_id": "production_f_reef",
+      "word": "reef",
+      "target": "f",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 11,
+      "item_id": "production_f_motif",
+      "word": "motif",
+      "target": "f",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "pre",
+      "task": "production",
+      "trial_index": 12,
+      "item_id": "production_s_lettuce",
+      "word": "lettuce",
+      "target": "s",
+      "seen_in_exposure": 1
+    }
+  ],
+  [
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 1,
+      "item_id": "step41",
+      "step": 41,
+      "stimulus_file": "audio/step41.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 2,
+      "item_id": "step01",
+      "step": 1,
+      "stimulus_file": "audio/step01.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 3,
+      "item_id": "step38",
+      "step": 38,
+      "stimulus_file": "audio/step38.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 4,
+      "item_id": "step34",
+      "step": 34,
+      "stimulus_file": "audio/step34.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 5,
+      "item_id": "step17",
+      "step": 17,
+      "stimulus_file": "audio/step17.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 6,
+      "item_id": "step24",
+      "step": 24,
+      "stimulus_file": "audio/step24.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 7,
+      "item_id": "step17",
+      "step": 17,
+      "stimulus_file": "audio/step17.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 8,
+      "item_id": "step15",
+      "step": 15,
+      "stimulus_file": "audio/step15.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 9,
+      "item_id": "step24",
+      "step": 24,
+      "stimulus_file": "audio/step24.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 10,
+      "item_id": "step21",
+      "step": 21,
+      "stimulus_file": "audio/step21.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 11,
+      "item_id": "step10",
+      "step": 10,
+      "stimulus_file": "audio/step10.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 12,
+      "item_id": "step01",
+      "step": 1,
+      "stimulus_file": "audio/step01.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 13,
+      "item_id": "step10",
+      "step": 10,
+      "stimulus_file": "audio/step10.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 14,
+      "item_id": "step10",
+      "step": 10,
+      "stimulus_file": "audio/step10.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 15,
+      "item_id": "step34",
+      "step": 34,
+      "stimulus_file": "audio/step34.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 16,
+      "item_id": "step29",
+      "step": 29,
+      "stimulus_file": "audio/step29.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 17,
+      "item_id": "step41",
+      "step": 41,
+      "stimulus_file": "audio/step41.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 18,
+      "item_id": "step21",
+      "step": 21,
+      "stimulus_file": "audio/step21.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 19,
+      "item_id": "step04",
+      "step": 4,
+      "stimulus_file": "audio/step04.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 20,
+      "item_id": "step29",
+      "step": 29,
+      "stimulus_file": "audio/step29.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 21,
+      "item_id": "step34",
+      "step": 34,
+      "stimulus_file": "audio/step34.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 22,
+      "item_id": "step41",
+      "step": 41,
+      "stimulus_file": "audio/step41.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 23,
+      "item_id": "step01",
+      "step": 1,
+      "stimulus_file": "audio/step01.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 24,
+      "item_id": "step04",
+      "step": 4,
+      "stimulus_file": "audio/step04.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 25,
+      "item_id": "step04",
+      "step": 4,
+      "stimulus_file": "audio/step04.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 26,
+      "item_id": "step29",
+      "step": 29,
+      "stimulus_file": "audio/step29.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 27,
+      "item_id": "step15",
+      "step": 15,
+      "stimulus_file": "audio/step15.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 28,
+      "item_id": "step38",
+      "step": 38,
+      "stimulus_file": "audio/step38.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 29,
+      "item_id": "step21",
+      "step": 21,
+      "stimulus_file": "audio/step21.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 30,
+      "item_id": "step24",
+      "step": 24,
+      "stimulus_file": "audio/step24.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 31,
+      "item_id": "step17",
+      "step": 17,
+      "stimulus_file": "audio/step17.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 32,
+      "item_id": "step15",
+      "step": 15,
+      "stimulus_file": "audio/step15.wav"
+    },
+    {
+      "phase": "pre",
+      "task": "perception",
+      "trial_index": 33,
+      "item_id": "step38",
+      "step": 38,
+      "stimulus_file": "audio/step38.wav"
+    }
+  ],
+  [
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 1,
+      "item_id": "nonword_jominal",
+      "word": "jominal",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_jominal.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 2,
+      "item_id": "critical_belief",
+      "target": "f",
+      "word": "belief",
+      "variant": "clear",
+      "stimulus_file": "audio/filler_belief.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 3,
+      "item_id": "filler_banana",
+      "word": "banana",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_banana.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 4,
+      "item_id": "critical_canvas",
+      "target": "s",
+      "word": "canvas",
+      "variant": "clear",
+      "stimulus_file": "control-audio/canvas.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 5,
+      "item_id": "nonword_demmery",
+      "word": "demmery",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_demmery.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 6,
+      "item_id": "nonword_lannick",
+      "word": "lannick",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_lannick.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 7,
+      "item_id": "nonword_noradin",
+      "word": "noradin",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_noradin.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 8,
+      "item_id": "filler_potato",
+      "word": "potato",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_potato.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 9,
+      "item_id": "nonword_kemaro",
+      "word": "kemaro",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_kemaro.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 10,
+      "item_id": "nonword_jorbit",
+      "word": "jorbit",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_jorbit.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 11,
+      "item_id": "nonword_pebberly",
+      "word": "pebberly",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_pebberly.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 12,
+      "item_id": "nonword_dannel",
+      "word": "dannel",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_dannel.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 13,
+      "item_id": "critical_bogus",
+      "target": "s",
+      "word": "bogus",
+      "variant": "clear",
+      "stimulus_file": "control-audio/bogus.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 14,
+      "item_id": "filler_marvel",
+      "word": "marvel",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_marvel.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 15,
+      "item_id": "nonword_vanida",
+      "word": "vanida",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_vanida.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 16,
+      "item_id": "filler_yellow",
+      "word": "yellow",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_yellow.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 17,
+      "item_id": "filler_rabbit",
+      "word": "rabbit",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_rabbit.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 18,
+      "item_id": "nonword_baloma",
+      "word": "baloma",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_baloma.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 19,
+      "item_id": "nonword_pemble",
+      "word": "pemble",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_pemble.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 20,
+      "item_id": "nonword_ganido",
+      "word": "ganido",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_ganido.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 21,
+      "item_id": "filler_piano",
+      "word": "piano",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_piano.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 22,
+      "item_id": "critical_paragraph",
+      "target": "f",
+      "word": "paragraph",
+      "variant": "clear",
+      "stimulus_file": "audio/filler_paragraph.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 23,
+      "item_id": "critical_cutoff",
+      "target": "f",
+      "word": "cutoff",
+      "variant": "clear",
+      "stimulus_file": "audio/filler_cutoff.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 24,
+      "item_id": "nonword_ramigo",
+      "word": "ramigo",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_ramigo.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 25,
+      "item_id": "nonword_garmick",
+      "word": "garmick",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_garmick.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 26,
+      "item_id": "nonword_hebber",
+      "word": "hebber",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_hebber.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 27,
+      "item_id": "nonword_morple",
+      "word": "morple",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_morple.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 28,
+      "item_id": "critical_motif",
+      "target": "f",
+      "word": "motif",
+      "variant": "clear",
+      "stimulus_file": "audio/filler_motif.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 29,
+      "item_id": "nonword_zordle",
+      "word": "zordle",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_zordle.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 30,
+      "item_id": "critical_werewolf",
+      "target": "f",
+      "word": "werewolf",
+      "variant": "clear",
+      "stimulus_file": "audio/filler_werewolf.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 31,
+      "item_id": "filler_window",
+      "word": "window",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_window.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 32,
+      "item_id": "critical_lotus",
+      "target": "s",
+      "word": "lotus",
+      "variant": "clear",
+      "stimulus_file": "control-audio/lotus.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 33,
+      "item_id": "filler_purple",
+      "word": "purple",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_purple.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 34,
+      "item_id": "nonword_vembry",
+      "word": "vembry",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_vembry.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 35,
+      "item_id": "nonword_zenody",
+      "word": "zenody",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_zenody.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 36,
+      "item_id": "nonword_yamora",
+      "word": "yamora",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_yamora.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 37,
+      "item_id": "critical_tariff",
+      "target": "f",
+      "word": "tariff",
+      "variant": "clear",
+      "stimulus_file": "audio/filler_tariff.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 38,
+      "item_id": "filler_people",
+      "word": "people",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_people.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 39,
+      "item_id": "nonword_meluna",
+      "word": "meluna",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_meluna.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 40,
+      "item_id": "critical_bonus",
+      "target": "s",
+      "word": "bonus",
+      "variant": "clear",
+      "stimulus_file": "control-audio/bonus.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 41,
+      "item_id": "critical_jealous",
+      "target": "s",
+      "word": "jealous",
+      "variant": "clear",
+      "stimulus_file": "control-audio/jealous.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 42,
+      "item_id": "nonword_yamber",
+      "word": "yamber",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_yamber.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 43,
+      "item_id": "nonword_wugget",
+      "word": "wugget",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_wugget.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 44,
+      "item_id": "filler_module",
+      "word": "module",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_module.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 45,
+      "item_id": "nonword_mabber",
+      "word": "mabber",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_mabber.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 46,
+      "item_id": "nonword_nammock",
+      "word": "nammock",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_nammock.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 47,
+      "item_id": "critical_lettuce",
+      "target": "s",
+      "word": "lettuce",
+      "variant": "clear",
+      "stimulus_file": "control-audio/lettuce.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 48,
+      "item_id": "nonword_bemmit",
+      "word": "bemmit",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_bemmit.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 49,
+      "item_id": "nonword_rennick",
+      "word": "rennick",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_rennick.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 50,
+      "item_id": "nonword_temmory",
+      "word": "temmory",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_temmory.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 51,
+      "item_id": "filler_cottage",
+      "word": "cottage",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_cottage.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 52,
+      "item_id": "critical_runoff",
+      "target": "f",
+      "word": "runoff",
+      "variant": "clear",
+      "stimulus_file": "audio/filler_runoff.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 53,
+      "item_id": "nonword_wemaro",
+      "word": "wemaro",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_wemaro.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 54,
+      "item_id": "filler_hollow",
+      "word": "hollow",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_hollow.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 55,
+      "item_id": "nonword_hebbary",
+      "word": "hebbary",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_hebbary.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 56,
+      "item_id": "nonword_lanody",
+      "word": "lanody",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_lanody.wav",
+      "expected": "n"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 57,
+      "item_id": "critical_reef",
+      "target": "f",
+      "word": "reef",
+      "variant": "clear",
+      "stimulus_file": "audio/filler_reef.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 58,
+      "item_id": "critical_tennis",
+      "target": "s",
+      "word": "tennis",
+      "variant": "clear",
+      "stimulus_file": "control-audio/tennis.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 59,
+      "item_id": "filler_narrow",
+      "word": "narrow",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_narrow.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 60,
+      "item_id": "filler_river",
+      "word": "river",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_river.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 61,
+      "item_id": "critical_horse",
+      "target": "s",
+      "word": "horse",
+      "variant": "clear",
+      "stimulus_file": "control-audio/horse.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 62,
+      "item_id": "filler_meadow",
+      "word": "meadow",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_meadow.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 63,
+      "item_id": "filler_hotel",
+      "word": "hotel",
+      "variant": "shared",
+      "stimulus_file": "audio/filler_hotel.wav",
+      "expected": "w"
+    },
+    {
+      "phase": "exposure",
+      "task": "exposure",
+      "trial_index": 64,
+      "item_id": "nonword_kembry",
+      "word": "kembry",
+      "variant": "shared",
+      "stimulus_file": "audio/nonword_kembry.wav",
+      "expected": "n"
+    }
+  ],
+  [
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 1,
+      "item_id": "production_s_lotus",
+      "word": "lotus",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 2,
+      "item_id": "production_s_bogus",
+      "word": "bogus",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 3,
+      "item_id": "production_s_horse",
+      "word": "horse",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 4,
+      "item_id": "production_s_tennis",
+      "word": "tennis",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 5,
+      "item_id": "production_s_lettuce",
+      "word": "lettuce",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 6,
+      "item_id": "production_f_motif",
+      "word": "motif",
+      "target": "f",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 7,
+      "item_id": "production_s_canvas",
+      "word": "canvas",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 8,
+      "item_id": "production_s_ice",
+      "word": "ice",
+      "target": "s",
+      "seen_in_exposure": 0
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 9,
+      "item_id": "production_f_reef",
+      "word": "reef",
+      "target": "f",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 10,
+      "item_id": "production_s_mouse",
+      "word": "mouse",
+      "target": "s",
+      "seen_in_exposure": 0
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 11,
+      "item_id": "production_s_bonus",
+      "word": "bonus",
+      "target": "s",
+      "seen_in_exposure": 1
+    },
+    {
+      "phase": "post",
+      "task": "production",
+      "trial_index": 12,
+      "item_id": "production_s_jealous",
+      "word": "jealous",
+      "target": "s",
+      "seen_in_exposure": 1
+    }
+  ],
+  [
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 1,
+      "item_id": "step21",
+      "step": 21,
+      "stimulus_file": "audio/step21.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 2,
+      "item_id": "step34",
+      "step": 34,
+      "stimulus_file": "audio/step34.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 3,
+      "item_id": "step17",
+      "step": 17,
+      "stimulus_file": "audio/step17.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 4,
+      "item_id": "step10",
+      "step": 10,
+      "stimulus_file": "audio/step10.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 5,
+      "item_id": "step38",
+      "step": 38,
+      "stimulus_file": "audio/step38.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 6,
+      "item_id": "step15",
+      "step": 15,
+      "stimulus_file": "audio/step15.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 7,
+      "item_id": "step38",
+      "step": 38,
+      "stimulus_file": "audio/step38.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 8,
+      "item_id": "step29",
+      "step": 29,
+      "stimulus_file": "audio/step29.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 9,
+      "item_id": "step10",
+      "step": 10,
+      "stimulus_file": "audio/step10.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 10,
+      "item_id": "step21",
+      "step": 21,
+      "stimulus_file": "audio/step21.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 11,
+      "item_id": "step15",
+      "step": 15,
+      "stimulus_file": "audio/step15.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 12,
+      "item_id": "step17",
+      "step": 17,
+      "stimulus_file": "audio/step17.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 13,
+      "item_id": "step01",
+      "step": 1,
+      "stimulus_file": "audio/step01.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 14,
+      "item_id": "step24",
+      "step": 24,
+      "stimulus_file": "audio/step24.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 15,
+      "item_id": "step29",
+      "step": 29,
+      "stimulus_file": "audio/step29.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 16,
+      "item_id": "step24",
+      "step": 24,
+      "stimulus_file": "audio/step24.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 17,
+      "item_id": "step29",
+      "step": 29,
+      "stimulus_file": "audio/step29.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 18,
+      "item_id": "step04",
+      "step": 4,
+      "stimulus_file": "audio/step04.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 19,
+      "item_id": "step38",
+      "step": 38,
+      "stimulus_file": "audio/step38.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 20,
+      "item_id": "step15",
+      "step": 15,
+      "stimulus_file": "audio/step15.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 21,
+      "item_id": "step01",
+      "step": 1,
+      "stimulus_file": "audio/step01.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 22,
+      "item_id": "step41",
+      "step": 41,
+      "stimulus_file": "audio/step41.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 23,
+      "item_id": "step24",
+      "step": 24,
+      "stimulus_file": "audio/step24.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 24,
+      "item_id": "step34",
+      "step": 34,
+      "stimulus_file": "audio/step34.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 25,
+      "item_id": "step04",
+      "step": 4,
+      "stimulus_file": "audio/step04.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 26,
+      "item_id": "step41",
+      "step": 41,
+      "stimulus_file": "audio/step41.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 27,
+      "item_id": "step34",
+      "step": 34,
+      "stimulus_file": "audio/step34.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 28,
+      "item_id": "step10",
+      "step": 10,
+      "stimulus_file": "audio/step10.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 29,
+      "item_id": "step01",
+      "step": 1,
+      "stimulus_file": "audio/step01.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 30,
+      "item_id": "step04",
+      "step": 4,
+      "stimulus_file": "audio/step04.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 31,
+      "item_id": "step41",
+      "step": 41,
+      "stimulus_file": "audio/step41.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 32,
+      "item_id": "step17",
+      "step": 17,
+      "stimulus_file": "audio/step17.wav"
+    },
+    {
+      "phase": "post",
+      "task": "perception",
+      "trial_index": 33,
+      "item_id": "step21",
+      "step": 21,
+      "stimulus_file": "audio/step21.wav"
+    }
+  ]
+]
