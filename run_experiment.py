@@ -8,6 +8,7 @@ import random
 import re
 import secrets
 import sqlite3
+import sys
 import time
 import wave
 from pathlib import Path
@@ -16,62 +17,105 @@ from tempfile import NamedTemporaryFile
 PROJECT_DIR = Path(__file__).resolve().parent
 SUBJECT_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}")
 
+THREE_GROUP_VERSION = "audio-v3"
+CONDITIONS = (("Control", "control"), ("S-biased", "s-biased"), ("F-biased", "f-biased"))
+
 FIELDS = (
     "participant_id", "group", "phase", "task", "trial_index", "item_id",
-    "word", "target", "seen_in_exposure", "step", "variant", "stimulus_file",
+    "word", "target", "seen_in_exposure", "step", "variant", "stimulus_file", "stimulus_filename",
     "response", "correct", "rt_ms", "recording", "status",
 )
 
 
-def discover_manifest(audio_dir):
-    """Build shared trials and pair critical WAVs across the two condition folders."""
-    if not audio_dir.is_dir():
-        raise ValueError(f"Create {audio_dir} and add the labeled WAV files.")
-    production, perception, exposure = [], [], []
-    critical = {}
+def stimulus_files(folder, warnings):
+    if not folder.is_dir():
+        warnings.append(f"Missing {folder.name}/")
+        return []
+    return sorted(folder.glob("*"), key=lambda path: path.name.lower())
+
+
+def load_production_words(path, warnings):
+    if not path.is_file():
+        warnings.append(f"Missing {path.name}")
+        return []
+    production = []
+    seen = set()
+    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        line = line.partition("#")[0].strip()
+        if not line:
+            continue
+        match = re.fullmatch(r"(s|f)\s+([a-z]+(?:[-'][a-z]+)*)", line.lower())
+        if not match:
+            warnings.append(f"{path.name}:{number}: Expected a line like 's bus' or 'f leaf'.")
+            continue
+        target, word = match.groups()
+        if word in seen:
+            warnings.append(f"{path.name}:{number}: Duplicate word {word}.")
+            continue
+        seen.add(word)
+        production.append(dict(id=f"production_{target}_{word}", word=word, target=target))
+    return production
+
+
+def discover_manifest(audio_dir, warnings):
+    """Build shared trials and pair clear and ambiguous recordings for each target."""
+    production = load_production_words(audio_dir.parent / "production_words.txt", warnings)
+    perception, exposure = [], []
     word_pattern = r"[a-z]+(?:[-'][a-z]+)*"
-    for path in sorted(audio_dir.iterdir(), key=lambda path: path.name.lower()):
+    for path in stimulus_files(audio_dir, warnings):
         if not path.is_file() or path.suffix.lower() != ".wav":
             continue
         stem = path.stem.lower()
         relative = f"{audio_dir.name}/{path.name}"
-        if match := re.fullmatch(rf"production_(s|f)_({word_pattern})", stem):
-            target, word = match.groups()
-            production.append(dict(id=stem, word=word, target=target))
-        elif match := re.fullmatch(r"step([0-9]+)", stem):
+        if re.fullmatch(rf"production_(s|f)_{word_pattern}", stem):
+            continue
+        if match := re.fullmatch(r"step([0-9]+)", stem):
             perception.append(dict(id=stem, step=int(match[1]), wav=relative))
         elif match := re.fullmatch(rf"(filler|nonword)_({word_pattern})", stem):
             kind, word = match.groups()
             exposure.append(dict(id=stem, word=word, kind=kind, wav=relative))
         else:
-            raise ValueError(f"Unrecognized stimulus filename: {path.name}. See README.md.")
-    for arm, folder in (("control", "control-audio"), ("experimental", "experiment-audio")):
-        condition_dir = audio_dir.parent / folder
-        if not condition_dir.is_dir():
-            raise ValueError(f"Create {condition_dir} and add the condition WAV files.")
-        for path in sorted(condition_dir.iterdir(), key=lambda path: path.name.lower()):
-            if not path.is_file() or path.suffix.lower() != ".wav":
+            warnings.append(f"Ignoring unrecognized stimulus filename: {path.name}.")
+    for target in ("s", "f"):
+        folder = audio_dir.parent / "targets" / f"final-{target}"
+        for entry in stimulus_files(folder, warnings):
+            if not entry.is_dir() or entry.name.startswith("."):
                 continue
-            word = path.stem.lower()
+            word = entry.name.lower()
             if not re.fullmatch(word_pattern, word):
-                raise ValueError(f"Use the target word as the filename: {folder}/{path.name}")
-            item = critical.setdefault(word, dict(id=f"critical_{word}", word=word, kind="critical"))
-            key = f"{arm}_wav"
-            if key in item:
-                raise ValueError(f"Duplicate critical word: {folder}/{path.name}")
-            item[key] = f"{folder}/{path.name}"
-    for word, item in critical.items():
-        if "control_wav" not in item or "experimental_wav" not in item:
-            raise ValueError(f"Add {word}.wav to both control-audio and experiment-audio.")
-    exposure.extend(critical.values())
-    return dict(version="audio-v2", production_seconds=2.5, response_seconds=4.0,
+                warnings.append(f"Ignoring invalid target folder: {entry.relative_to(audio_dir.parent)}")
+                continue
+            variants = {}
+            for role, key in (("clear", "control_wav"), ("ambiguous", "experimental_wav")):
+                clips = [
+                    path for path in (entry / role).glob("*")
+                    if path.is_file() and path.suffix.lower() == ".wav"
+                ]
+                location = (entry / role).relative_to(audio_dir.parent)
+                if not clips:
+                    warnings.append(f"Missing {location}/*.wav")
+                elif len(clips) > 1:
+                    raise ValueError(f"Put exactly one selected WAV in {location}/.")
+                else:
+                    variants[key] = clips[0].relative_to(audio_dir.parent).as_posix()
+            if len(variants) == 2:
+                exposure.append(dict(id=f"critical_{word}", word=word, kind="critical",
+                                     target=target, **variants))
+    return dict(version=THREE_GROUP_VERSION, production_seconds=2.5, response_seconds=4.0,
                 perception_repeats=3, production=production, perception=perception,
                 exposure=exposure)
 
 
-def load_manifest(path, manifest=None):
+def load_manifest(path, manifest=None, warnings=None):
+    def incomplete(message):
+        if warnings is None:
+            raise ValueError(message)
+        warnings.append(message)
+
     if manifest is None:
         manifest = json.loads(path.read_text(encoding="utf-8"))
+        if warnings is None and "warnings" in manifest:
+            warnings = []
     if not manifest["version"]:
         raise ValueError("Supply a stimulus version.")
     for key in ("production_seconds", "response_seconds"):
@@ -82,28 +126,57 @@ def load_manifest(path, manifest=None):
 
     for task in ("production", "perception", "exposure"):
         items = manifest[task]
-        if not items or len({item["id"] for item in items}) != len(items):
-            raise ValueError(f"{task} needs nonempty items with unique IDs.")
-    if len({item["step"] for item in manifest["perception"]}) < 3:
-        raise ValueError("Supply at least three distinct perception steps.")
+        if len({item["id"] for item in items}) != len(items):
+            raise ValueError(f"{task} needs unique item IDs.")
+    steps = {item["step"] for item in manifest["perception"]}
+    for step in sorted({1, 2, 3} - steps)[:max(0, 3 - len(steps))]:
+        incomplete(f"Missing audio/step{step:02d}.wav")
     if any(type(item["step"]) is not int for item in manifest["perception"]):
         raise ValueError("Continuum steps must be integers increasing from F to S.")
-    if {item["target"] for item in manifest["production"]} != {"s", "f"}:
-        raise ValueError("Label production targets s or f and include both.")
+    production = manifest["production"]
     exposure = manifest["exposure"]
-    if {item["kind"] for item in exposure} != {"critical", "filler", "nonword"}:
-        raise ValueError("Exposure needs critical words, fillers, and nonwords.")
+    if any(item["target"] not in {"s", "f"} for item in production):
+        raise ValueError("Production targets must be s or f.")
+    kinds = {item["kind"] for item in exposure}
+    if kinds - {"critical", "filler", "nonword"}:
+        raise ValueError("Exposure items must be critical, filler, or nonword.")
+    if "critical" not in kinds and manifest["version"] != THREE_GROUP_VERSION:
+        for folder in ("control-audio", "experiment-audio"):
+            if not any((path.parent / folder).glob("*.wav")):
+                incomplete(f"Missing {folder}/*.wav")
+    if "filler" not in kinds:
+        incomplete("Missing audio/filler_chair.wav")
+    if "nonword" not in kinds:
+        incomplete("Missing audio/nonword_teg.wav")
+
     exposed_words = {item["word"].strip().casefold() for item in exposure}
     seen = {
         item["word"].strip().casefold() in exposed_words
-        for item in manifest["production"] if item["target"] == "s"
+        for item in production if item["target"] == "s"
     }
-    if seen != {True, False}:
-        raise ValueError("Include both exposed and new final-s production words.")
+    if "Missing production_words.txt" not in (warnings or []):
+        if not any(item["target"] == "f" for item in production):
+            incomplete("Missing final-F entry in production_words.txt")
+        if True not in seen:
+            incomplete("Missing exposed final-S entry in production_words.txt")
+        if False not in seen:
+            incomplete("Missing new final-S entry in production_words.txt")
+
+    if manifest["version"] == THREE_GROUP_VERSION:
+        target_counts = {
+            target: sum(item["kind"] == "critical" and item.get("target") == target
+                        for item in exposure)
+            for target in ("s", "f")
+        }
+        for target, count in target_counts.items():
+            if count != 8:
+                incomplete(f"Found {count}/8 matched final-{target.upper()} exposure targets.")
 
     filenames = [item["wav"] for item in manifest["perception"]]
     for item in exposure:
         if item["kind"] == "critical":
+            if manifest["version"] == THREE_GROUP_VERSION and item.get("target") not in {"s", "f"}:
+                raise ValueError(f"{item['id']} needs a final-s or final-f target.")
             if item["control_wav"] == item["experimental_wav"]:
                 raise ValueError(f"{item['id']} needs distinct exposure variants.")
             filenames.extend((item["control_wav"], item["experimental_wav"]))
@@ -138,7 +211,15 @@ def reserve_assignment(output, participant_id, arm):
     return session_id
 
 
+def available_conditions(manifest):
+    if manifest["version"] == THREE_GROUP_VERSION:
+        return CONDITIONS
+    return (("Control", "control"), ("Experiment", "experimental"))
+
+
 def make_schedule(manifest, arm, seed):
+    if arm not in {value for _, value in available_conditions(manifest)}:
+        raise ValueError(f"Unsupported condition for this manifest: {arm}")
     rng = random.Random(seed)
     exposed = {item["word"].strip().casefold() for item in manifest["exposure"]}
     blocks = []
@@ -160,11 +241,26 @@ def make_schedule(manifest, arm, seed):
                 row.update(step=item["step"], stimulus_file=item["wav"])
             else:
                 critical = item["kind"] == "critical"
-                row.update(word=item["word"], variant=arm if critical else "shared",
-                           stimulus_file=item[f"{arm}_wav"] if critical else item["wav"],
+                variant, stimulus = "shared", item.get("wav")
+                if critical:
+                    if manifest["version"] == THREE_GROUP_VERSION:
+                        ambiguous = arm == f"{item['target']}-biased"
+                        variant = "ambiguous" if ambiguous else "clear"
+                        stimulus = item["experimental_wav" if ambiguous else "control_wav"]
+                        row["target"] = item["target"]
+                        if ambiguous:
+                            blend_step = re.search(r"_v([0-9]+)$", Path(stimulus).stem, re.IGNORECASE)
+                            if blend_step:
+                                row["step"] = int(blend_step[1])
+                    else:
+                        variant, stimulus = arm, item[f"{arm}_wav"]
+                row.update(word=item["word"], variant=variant, stimulus_file=stimulus,
                            expected="n" if item["kind"] == "nonword" else "w")
+            if "stimulus_file" in row:
+                row["stimulus_filename"] = Path(row["stimulus_file"]).name
             rows.append(row)
-        blocks.append(rows)
+        if rows:
+            blocks.append(rows)
     return blocks
 
 
@@ -173,15 +269,21 @@ class Experiment:
         self.root, self.sd, self.np = root, sd, np
         self.manifest_path, self.manifest, self.audio_hashes = manifest_path, manifest, audio_hashes
         self.output, self.participant = output, participant
+        self.progress_label = tk.Label(root, font=("Helvetica", 16))
         self.label = tk.Label(root, font=("Helvetica", 26), wraplength=820, justify="center")
         self.label.pack(expand=True, fill="both", padx=30, pady=30)
         self.pending = self.session = self.row = None
         self.keys = {}
+        self.space_held = False
+        self.space_release = None
+        self.recording_stream = None
         root.title("LING 161 Speech Study")
         root.geometry("920x540")
         root.attributes("-fullscreen", True)
         root.bind("<Escape>", lambda event: root.attributes("-fullscreen", False))
         root.bind("<KeyPress>", self.keypress)
+        root.bind("<KeyRelease-space>", self.release_space)
+        root.bind("<FocusOut>", self.recording_focus_lost)
         root.protocol("WM_DELETE_WINDOW", self.stop)
         self.setup_panel = tk.Frame(root)
         self.setup_panel.pack(pady=(0, 30))
@@ -193,7 +295,7 @@ class Experiment:
         self.condition = tk.StringVar(master=root)
         conditions = tk.Frame(self.setup_panel)
         conditions.pack(pady=5)
-        for label, value in (("Control", "control"), ("Experiment", "experimental")):
+        for label, value in available_conditions(self.manifest):
             tk.Radiobutton(conditions, text=label, variable=self.condition, value=value).pack(side="left")
         tk.Button(self.setup_panel, text="Test tone", command=lambda: self.safely(self.tone)).pack()
         tk.Button(self.setup_panel, text="Microphone check", command=lambda: self.safely(self.mic_check)).pack()
@@ -207,7 +309,7 @@ class Experiment:
             return
         arm = self.condition.get()
         if not arm:
-            self.setup_again("Select Control or Experiment before starting.")
+            self.setup_again("Select an exposure condition before starting.")
             return
         self.participant = participant
         self.setup_panel.pack_forget()
@@ -220,11 +322,46 @@ class Experiment:
         self.keys = keys or {}
 
     def keypress(self, event):
-        action = self.keys.get(event.keysym.lower())
+        key = event.keysym.lower()
+        if key == "space" and (self.keys.get(key) or self.space_held):
+            if self.space_release is not None:
+                self.root.after_cancel(self.space_release)
+                self.space_release = None
+            if self.space_held:
+                return "break"
+            self.space_held = True
+        action = self.keys.get(key)
         if action:
             self.keys = {}
             self.safely(action)
             return "break"
+
+    def release_space(self, event):
+        if self.space_held and self.space_release is None:
+            # Some platforms send a release immediately before each repeat press.
+            self.space_release = self.root.after_idle(self.finish_space_release)
+
+    def finish_space_release(self):
+        self.space_release = None
+        self.space_held = False
+        if self.recording_stream is not None:
+            self.safely(self.save_recording)
+
+    def recording_focus_lost(self, event):
+        if event.widget != self.root:
+            return
+        if self.space_release is not None:
+            self.root.after_cancel(self.space_release)
+            self.space_release = None
+        self.space_held = False
+        if self.recording_stream is not None:
+            self.stop_recording()
+            self.show_production_prompt("Recording interrupted. Try again.")
+
+    def stop_recording(self):
+        stream = self.recording_stream
+        self.recording_stream = None
+        stream.close()
 
     def safely(self, action):
         try:
@@ -234,6 +371,7 @@ class Experiment:
             if self.session and self.session.is_dir():
                 (self.session / "error.txt").write_text(str(error), encoding="utf-8")
                 self.mark_session("error")
+            self.progress_label.pack_forget()
             self.screen(f"Session stopped\n\n{error}\n\nClose this window.")
 
     def later(self, milliseconds, action):
@@ -246,6 +384,8 @@ class Experiment:
         if self.pending is not None:
             self.root.after_cancel(self.pending)
             self.pending = None
+        if self.recording_stream is not None:
+            self.stop_recording()
         self.sd.stop()
 
     def tone(self):
@@ -312,13 +452,18 @@ class Experiment:
     def next_block(self):
         rows = next(self.blocks, None)
         if rows is None:
+            self.progress_label.pack_forget()
             self.mark_session("complete")
             self.screen("Session complete. Thank you!")
             return
+        self.completed_trials = 0
+        self.total_trials = len(rows)
+        self.update_progress()
+        self.progress_label.pack(before=self.label, anchor="e", padx=24, pady=(20, 0))
         self.trials = iter(rows)
         phase, task = rows[0]["phase"], rows[0]["task"]
         instructions = {
-            "production": "Read each word aloud once as soon as it appears.",
+            "production": "Hold Space until you see Recording. Say the word once, then release Space to save.",
             "perception": "After each sound, press F if you heard F or S if you heard S.",
             "exposure": "After each sound, press W for an English word or N for a nonword.",
         }
@@ -335,10 +480,7 @@ class Experiment:
 
     def present(self):
         if self.row["task"] == "production":
-            frames = round(44100 * self.manifest["production_seconds"])
-            self.samples = self.sd.rec(frames, 44100, channels=1, dtype="int16")
-            self.screen(self.row["word"])
-            self.later(round(1000 * self.manifest["production_seconds"]), self.save_recording)
+            self.show_production_prompt()
             return
 
         with wave.open(str(self.manifest_path.parent / self.row["stimulus_file"]), "rb") as wav:
@@ -365,13 +507,41 @@ class Experiment:
         correct = int(key == self.row["expected"]) if "expected" in self.row else ""
         self.finish_trial("ok", response=key.upper(), correct=correct, rt_ms=rt_ms)
 
+    def show_production_prompt(self, message="Hold Space to record"):
+        self.screen(f"{self.row['word']}\n\n{message}", {"space": self.start_recording})
+
+    def start_recording(self):
+        self.recorded_chunks = []
+        self.recording_overflow = False
+
+        def capture(indata, frames, timing, status):
+            self.recorded_chunks.append(bytes(indata))
+            if status.input_overflow:
+                self.recording_overflow = True
+
+        self.recording_stream = self.sd.RawInputStream(
+            samplerate=44100, channels=1, dtype="int16", callback=capture
+        )
+        self.recording_stream.start()
+        self.screen(f"{self.row['word']}\n\nRecording… Release Space when done.")
+
     def save_recording(self):
-        dropped_audio = self.sd.wait()
-        relative = Path("recordings") / f"{self.row['phase']}_{self.row['trial_index']:04d}.wav"
+        self.stop_recording()
+        samples = b"".join(self.recorded_chunks)
+        if self.recording_overflow or len(samples) < 2 * 44100 * 0.2:
+            self.show_production_prompt("Recording too short or interrupted. Hold Space to retry.")
+            return
+        word = re.sub(r"[^\w'-]+", "_", self.row["word"]).strip("_") or "word"
+        stem = f"{self.row['phase']}_{word[:80]}"
+        relative = Path("recordings") / f"{stem}.wav"
+        suffix = 2
+        while (self.session / relative).exists():
+            relative = Path("recordings") / f"{stem}-{suffix}.wav"
+            suffix += 1
         with wave.open(str(self.session / relative), "wb") as wav:
             wav.setparams((1, 2, 44100, 0, "NONE", "not compressed"))
-            wav.writeframes(self.samples.astype("<i2", copy=False).tobytes())
-        self.finish_trial("recording_error" if dropped_audio else "ok", recording=str(relative))
+            wav.writeframes(samples)
+        self.finish_trial("ok", recording=str(relative))
 
     def log_trial(self, status, **details):
         row = {key: value for key, value in self.row.items() if key in FIELDS}
@@ -380,8 +550,13 @@ class Experiment:
             csv.DictWriter(file, fieldnames=FIELDS).writerow(row)
         self.row = None
 
+    def update_progress(self):
+        self.progress_label.config(text=f"{self.completed_trials}/{self.total_trials}")
+
     def finish_trial(self, status, **details):
         self.log_trial(status, **details)
+        self.completed_trials += 1
+        self.update_progress()
         self.next_trial()
 
     def stop(self):
@@ -403,9 +578,13 @@ def main():
     try:
         if args.manifest is None:
             folder = PROJECT_DIR
-            args.manifest = folder / "manifest.generated.json"
-            discovered = discover_manifest(folder / "audio")
-            manifest, hashes = load_manifest(args.manifest, discovered)
+            args.manifest = folder / "manifest.json"
+            warnings = []
+            discovered = discover_manifest(folder / "audio", warnings)
+            manifest, hashes = load_manifest(args.manifest, discovered, warnings)
+            manifest["warnings"] = warnings
+            for warning in warnings:
+                print(f"Warning: {warning}", file=sys.stderr)
             with NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, delete=False) as file:
                 json.dump(manifest, file, indent=2)
                 file.write("\n")
@@ -423,6 +602,13 @@ def main():
         import sounddevice as sd
 
         root = tk.Tk()
+        if manifest.get("warnings"):
+            from tkinter import messagebox
+
+            root.withdraw()
+            messagebox.showwarning("Incomplete experiment materials",
+                                   "\n".join(manifest["warnings"]), parent=root)
+            root.deiconify()
         Experiment(root, tk, sd, np, args.manifest, manifest, hashes, args.output, args.participant)
         root.mainloop()
     except (OSError, ValueError, TypeError, KeyError, EOFError, wave.Error, ImportError) as error:

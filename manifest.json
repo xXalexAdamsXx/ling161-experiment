@@ -1,21 +1,544 @@
 {
-  "version": "pilot-example",
+  "version": "audio-v3",
   "production_seconds": 2.5,
   "response_seconds": 4.0,
   "perception_repeats": 3,
   "production": [
-    {"id": "p01", "word": "bus", "target": "s"},
-    {"id": "p02", "word": "ice", "target": "s"},
-    {"id": "p03", "word": "leaf", "target": "f"}
+    {
+      "id": "production_s_lettuce",
+      "word": "lettuce",
+      "target": "s"
+    },
+    {
+      "id": "production_s_tennis",
+      "word": "tennis",
+      "target": "s"
+    },
+    {
+      "id": "production_s_lotus",
+      "word": "lotus",
+      "target": "s"
+    },
+    {
+      "id": "production_s_bonus",
+      "word": "bonus",
+      "target": "s"
+    },
+    {
+      "id": "production_s_jealous",
+      "word": "jealous",
+      "target": "s"
+    },
+    {
+      "id": "production_s_horse",
+      "word": "horse",
+      "target": "s"
+    },
+    {
+      "id": "production_s_bogus",
+      "word": "bogus",
+      "target": "s"
+    },
+    {
+      "id": "production_s_canvas",
+      "word": "canvas",
+      "target": "s"
+    },
+    {
+      "id": "production_s_ice",
+      "word": "ice",
+      "target": "s"
+    },
+    {
+      "id": "production_s_mouse",
+      "word": "mouse",
+      "target": "s"
+    },
+    {
+      "id": "production_f_motif",
+      "word": "motif",
+      "target": "f"
+    },
+    {
+      "id": "production_f_reef",
+      "word": "reef",
+      "target": "f"
+    }
   ],
   "perception": [
-    {"id": "c01", "step": 1, "wav": "audio/step01.wav"},
-    {"id": "c02", "step": 2, "wav": "audio/step02.wav"},
-    {"id": "c03", "step": 3, "wav": "audio/step03.wav"}
+    {
+      "id": "step01",
+      "step": 1,
+      "wav": "audio/step01.wav"
+    },
+    {
+      "id": "step04",
+      "step": 4,
+      "wav": "audio/step04.wav"
+    },
+    {
+      "id": "step10",
+      "step": 10,
+      "wav": "audio/step10.wav"
+    },
+    {
+      "id": "step15",
+      "step": 15,
+      "wav": "audio/step15.wav"
+    },
+    {
+      "id": "step17",
+      "step": 17,
+      "wav": "audio/step17.wav"
+    },
+    {
+      "id": "step21",
+      "step": 21,
+      "wav": "audio/step21.wav"
+    },
+    {
+      "id": "step24",
+      "step": 24,
+      "wav": "audio/step24.wav"
+    },
+    {
+      "id": "step29",
+      "step": 29,
+      "wav": "audio/step29.wav"
+    },
+    {
+      "id": "step34",
+      "step": 34,
+      "wav": "audio/step34.wav"
+    },
+    {
+      "id": "step38",
+      "step": 38,
+      "wav": "audio/step38.wav"
+    },
+    {
+      "id": "step41",
+      "step": 41,
+      "wav": "audio/step41.wav"
+    }
   ],
   "exposure": [
-    {"id": "e01", "word": "bus", "kind": "critical", "control_wav": "control-audio/bus.wav", "experimental_wav": "experiment-audio/bus.wav"},
-    {"id": "e02", "word": "chair", "kind": "filler", "wav": "audio/filler_chair.wav"},
-    {"id": "e03", "word": "teg", "kind": "nonword", "wav": "audio/nonword_teg.wav"}
-  ]
+    {
+      "id": "filler_banana",
+      "word": "banana",
+      "kind": "filler",
+      "wav": "audio/filler_banana.wav"
+    },
+    {
+      "id": "filler_cottage",
+      "word": "cottage",
+      "kind": "filler",
+      "wav": "audio/filler_cottage.wav"
+    },
+    {
+      "id": "filler_hollow",
+      "word": "hollow",
+      "kind": "filler",
+      "wav": "audio/filler_hollow.wav"
+    },
+    {
+      "id": "filler_hotel",
+      "word": "hotel",
+      "kind": "filler",
+      "wav": "audio/filler_hotel.wav"
+    },
+    {
+      "id": "filler_marvel",
+      "word": "marvel",
+      "kind": "filler",
+      "wav": "audio/filler_marvel.wav"
+    },
+    {
+      "id": "filler_meadow",
+      "word": "meadow",
+      "kind": "filler",
+      "wav": "audio/filler_meadow.wav"
+    },
+    {
+      "id": "filler_module",
+      "word": "module",
+      "kind": "filler",
+      "wav": "audio/filler_module.wav"
+    },
+    {
+      "id": "filler_narrow",
+      "word": "narrow",
+      "kind": "filler",
+      "wav": "audio/filler_narrow.wav"
+    },
+    {
+      "id": "filler_people",
+      "word": "people",
+      "kind": "filler",
+      "wav": "audio/filler_people.wav"
+    },
+    {
+      "id": "filler_piano",
+      "word": "piano",
+      "kind": "filler",
+      "wav": "audio/filler_piano.wav"
+    },
+    {
+      "id": "filler_potato",
+      "word": "potato",
+      "kind": "filler",
+      "wav": "audio/filler_potato.wav"
+    },
+    {
+      "id": "filler_purple",
+      "word": "purple",
+      "kind": "filler",
+      "wav": "audio/filler_purple.wav"
+    },
+    {
+      "id": "filler_rabbit",
+      "word": "rabbit",
+      "kind": "filler",
+      "wav": "audio/filler_rabbit.wav"
+    },
+    {
+      "id": "filler_river",
+      "word": "river",
+      "kind": "filler",
+      "wav": "audio/filler_river.wav"
+    },
+    {
+      "id": "filler_window",
+      "word": "window",
+      "kind": "filler",
+      "wav": "audio/filler_window.wav"
+    },
+    {
+      "id": "filler_yellow",
+      "word": "yellow",
+      "kind": "filler",
+      "wav": "audio/filler_yellow.wav"
+    },
+    {
+      "id": "nonword_baloma",
+      "word": "baloma",
+      "kind": "nonword",
+      "wav": "audio/nonword_baloma.wav"
+    },
+    {
+      "id": "nonword_bemmit",
+      "word": "bemmit",
+      "kind": "nonword",
+      "wav": "audio/nonword_bemmit.wav"
+    },
+    {
+      "id": "nonword_dannel",
+      "word": "dannel",
+      "kind": "nonword",
+      "wav": "audio/nonword_dannel.wav"
+    },
+    {
+      "id": "nonword_demmery",
+      "word": "demmery",
+      "kind": "nonword",
+      "wav": "audio/nonword_demmery.wav"
+    },
+    {
+      "id": "nonword_ganido",
+      "word": "ganido",
+      "kind": "nonword",
+      "wav": "audio/nonword_ganido.wav"
+    },
+    {
+      "id": "nonword_garmick",
+      "word": "garmick",
+      "kind": "nonword",
+      "wav": "audio/nonword_garmick.wav"
+    },
+    {
+      "id": "nonword_hebbary",
+      "word": "hebbary",
+      "kind": "nonword",
+      "wav": "audio/nonword_hebbary.wav"
+    },
+    {
+      "id": "nonword_hebber",
+      "word": "hebber",
+      "kind": "nonword",
+      "wav": "audio/nonword_hebber.wav"
+    },
+    {
+      "id": "nonword_jominal",
+      "word": "jominal",
+      "kind": "nonword",
+      "wav": "audio/nonword_jominal.wav"
+    },
+    {
+      "id": "nonword_jorbit",
+      "word": "jorbit",
+      "kind": "nonword",
+      "wav": "audio/nonword_jorbit.wav"
+    },
+    {
+      "id": "nonword_kemaro",
+      "word": "kemaro",
+      "kind": "nonword",
+      "wav": "audio/nonword_kemaro.wav"
+    },
+    {
+      "id": "nonword_kembry",
+      "word": "kembry",
+      "kind": "nonword",
+      "wav": "audio/nonword_kembry.wav"
+    },
+    {
+      "id": "nonword_lannick",
+      "word": "lannick",
+      "kind": "nonword",
+      "wav": "audio/nonword_lannick.wav"
+    },
+    {
+      "id": "nonword_lanody",
+      "word": "lanody",
+      "kind": "nonword",
+      "wav": "audio/nonword_lanody.wav"
+    },
+    {
+      "id": "nonword_mabber",
+      "word": "mabber",
+      "kind": "nonword",
+      "wav": "audio/nonword_mabber.wav"
+    },
+    {
+      "id": "nonword_meluna",
+      "word": "meluna",
+      "kind": "nonword",
+      "wav": "audio/nonword_meluna.wav"
+    },
+    {
+      "id": "nonword_morple",
+      "word": "morple",
+      "kind": "nonword",
+      "wav": "audio/nonword_morple.wav"
+    },
+    {
+      "id": "nonword_nammock",
+      "word": "nammock",
+      "kind": "nonword",
+      "wav": "audio/nonword_nammock.wav"
+    },
+    {
+      "id": "nonword_noradin",
+      "word": "noradin",
+      "kind": "nonword",
+      "wav": "audio/nonword_noradin.wav"
+    },
+    {
+      "id": "nonword_pebberly",
+      "word": "pebberly",
+      "kind": "nonword",
+      "wav": "audio/nonword_pebberly.wav"
+    },
+    {
+      "id": "nonword_pemble",
+      "word": "pemble",
+      "kind": "nonword",
+      "wav": "audio/nonword_pemble.wav"
+    },
+    {
+      "id": "nonword_ramigo",
+      "word": "ramigo",
+      "kind": "nonword",
+      "wav": "audio/nonword_ramigo.wav"
+    },
+    {
+      "id": "nonword_rennick",
+      "word": "rennick",
+      "kind": "nonword",
+      "wav": "audio/nonword_rennick.wav"
+    },
+    {
+      "id": "nonword_temmory",
+      "word": "temmory",
+      "kind": "nonword",
+      "wav": "audio/nonword_temmory.wav"
+    },
+    {
+      "id": "nonword_vanida",
+      "word": "vanida",
+      "kind": "nonword",
+      "wav": "audio/nonword_vanida.wav"
+    },
+    {
+      "id": "nonword_vembry",
+      "word": "vembry",
+      "kind": "nonword",
+      "wav": "audio/nonword_vembry.wav"
+    },
+    {
+      "id": "nonword_wemaro",
+      "word": "wemaro",
+      "kind": "nonword",
+      "wav": "audio/nonword_wemaro.wav"
+    },
+    {
+      "id": "nonword_wugget",
+      "word": "wugget",
+      "kind": "nonword",
+      "wav": "audio/nonword_wugget.wav"
+    },
+    {
+      "id": "nonword_yamber",
+      "word": "yamber",
+      "kind": "nonword",
+      "wav": "audio/nonword_yamber.wav"
+    },
+    {
+      "id": "nonword_yamora",
+      "word": "yamora",
+      "kind": "nonword",
+      "wav": "audio/nonword_yamora.wav"
+    },
+    {
+      "id": "nonword_zenody",
+      "word": "zenody",
+      "kind": "nonword",
+      "wav": "audio/nonword_zenody.wav"
+    },
+    {
+      "id": "nonword_zordle",
+      "word": "zordle",
+      "kind": "nonword",
+      "wav": "audio/nonword_zordle.wav"
+    },
+    {
+      "id": "critical_bogus",
+      "word": "bogus",
+      "kind": "critical",
+      "target": "s",
+      "control_wav": "targets/final-s/bogus/clear/s.wav",
+      "experimental_wav": "targets/final-s/bogus/ambiguous/s_v21.wav"
+    },
+    {
+      "id": "critical_bonus",
+      "word": "bonus",
+      "kind": "critical",
+      "target": "s",
+      "control_wav": "targets/final-s/bonus/clear/bonus_final-s.wav",
+      "experimental_wav": "targets/final-s/bonus/ambiguous/bonus_final-s_v21.wav"
+    },
+    {
+      "id": "critical_canvas",
+      "word": "canvas",
+      "kind": "critical",
+      "target": "s",
+      "control_wav": "targets/final-s/canvas/clear/canvas_final-s.wav",
+      "experimental_wav": "targets/final-s/canvas/ambiguous/canvas_final-s_v21.wav"
+    },
+    {
+      "id": "critical_horse",
+      "word": "horse",
+      "kind": "critical",
+      "target": "s",
+      "control_wav": "targets/final-s/horse/clear/horse_final-s.wav",
+      "experimental_wav": "targets/final-s/horse/ambiguous/horse_final-s_v21.wav"
+    },
+    {
+      "id": "critical_jealous",
+      "word": "jealous",
+      "kind": "critical",
+      "target": "s",
+      "control_wav": "targets/final-s/jealous/clear/jealous_final-s.wav",
+      "experimental_wav": "targets/final-s/jealous/ambiguous/jealous_final-s_v21.wav"
+    },
+    {
+      "id": "critical_lettuce",
+      "word": "lettuce",
+      "kind": "critical",
+      "target": "s",
+      "control_wav": "targets/final-s/lettuce/clear/lettuce_final-s.wav",
+      "experimental_wav": "targets/final-s/lettuce/ambiguous/lettuce_final-s_v21.wav"
+    },
+    {
+      "id": "critical_lotus",
+      "word": "lotus",
+      "kind": "critical",
+      "target": "s",
+      "control_wav": "targets/final-s/lotus/clear/lotus_final-s.wav",
+      "experimental_wav": "targets/final-s/lotus/ambiguous/lotus_final-s_v21.wav"
+    },
+    {
+      "id": "critical_tennis",
+      "word": "tennis",
+      "kind": "critical",
+      "target": "s",
+      "control_wav": "targets/final-s/tennis/clear/tennis_final-s.wav",
+      "experimental_wav": "targets/final-s/tennis/ambiguous/tennis_final-s_v21.wav"
+    },
+    {
+      "id": "critical_belief",
+      "word": "belief",
+      "kind": "critical",
+      "target": "f",
+      "control_wav": "targets/final-f/belief/clear/belief_final-f.wav",
+      "experimental_wav": "targets/final-f/belief/ambiguous/belief_final-s_v21.wav"
+    },
+    {
+      "id": "critical_cutoff",
+      "word": "cutoff",
+      "kind": "critical",
+      "target": "f",
+      "control_wav": "targets/final-f/cutoff/clear/cutoff_final-f.wav",
+      "experimental_wav": "targets/final-f/cutoff/ambiguous/cutoff_final-s_v21.wav"
+    },
+    {
+      "id": "critical_motif",
+      "word": "motif",
+      "kind": "critical",
+      "target": "f",
+      "control_wav": "targets/final-f/motif/clear/motif_final-f.wav",
+      "experimental_wav": "targets/final-f/motif/ambiguous/motif_final-s_v21.wav"
+    },
+    {
+      "id": "critical_paragraph",
+      "word": "paragraph",
+      "kind": "critical",
+      "target": "f",
+      "control_wav": "targets/final-f/paragraph/clear/paragraph_final-f.wav",
+      "experimental_wav": "targets/final-f/paragraph/ambiguous/paragraph_final-s_v21.wav"
+    },
+    {
+      "id": "critical_reef",
+      "word": "reef",
+      "kind": "critical",
+      "target": "f",
+      "control_wav": "targets/final-f/reef/clear/reef_final-f.wav",
+      "experimental_wav": "targets/final-f/reef/ambiguous/reef_final-s_v21.wav"
+    },
+    {
+      "id": "critical_runoff",
+      "word": "runoff",
+      "kind": "critical",
+      "target": "f",
+      "control_wav": "targets/final-f/runoff/clear/runoff_final-f.wav",
+      "experimental_wav": "targets/final-f/runoff/ambiguous/runoff_final-s_v21.wav"
+    },
+    {
+      "id": "critical_tariff",
+      "word": "tariff",
+      "kind": "critical",
+      "target": "f",
+      "control_wav": "targets/final-f/tariff/clear/tariff_final-f.wav",
+      "experimental_wav": "targets/final-f/tariff/ambiguous/tariff_final-s_v21.wav"
+    },
+    {
+      "id": "critical_werewolf",
+      "word": "werewolf",
+      "kind": "critical",
+      "target": "f",
+      "control_wav": "targets/final-f/werewolf/clear/werewolf_final-f.wav",
+      "experimental_wav": "targets/final-f/werewolf/ambiguous/werewolf_final-s_v21.wav"
+    }
+  ],
+  "warnings": []
 }

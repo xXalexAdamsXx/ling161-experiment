@@ -1,0 +1,13 @@
+# Final fricative, then written prompt.
+s lettuce
+s tennis
+s lotus
+s bonus
+s jealous
+s horse
+s bogus
+s canvas
+s ice
+s mouse
+f motif
+f reef
