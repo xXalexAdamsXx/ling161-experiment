@@ -15,14 +15,12 @@ flowchart TD
     postProduction["Post-exposure production · 12 trials<br/>Record the same words again"]
     postPerception["Post-exposure perception · 33 trials<br/>Classify the same continuum clips again"]
     results["Session outputs<br/>Trial CSV, production WAVs, and session metadata"]
-    analysis["After data collection<br/>Compare pre-to-post changes in F/S judgments<br/>and final-fricative production across conditions"]
 
     setup --> preProduction --> prePerception --> condition
     condition --> control --> exposure
     condition --> sBiased --> exposure
     condition --> fBiased --> exposure
     exposure --> postProduction --> postPerception --> results
-    results -.-> analysis
 ```
 
 ## Set up once
